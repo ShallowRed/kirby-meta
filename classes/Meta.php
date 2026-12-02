@@ -124,10 +124,11 @@ class Meta
 	 */
 	public function tags(): array
 	{
-		$p = $this->programmatic;
+		$p = array_map(fn ($v) => is_object($v) ? (string)$v : $v, $this->programmatic);
 		$image = $this->ogImage();
 		$description = $this->description();
-		$ogDescription = $this->ogDescription();
+		$ogTitle = $p['og:title'] ?? $this->ogTitle();
+		$ogDescription = $p['og:description'] ?? $this->ogDescription();
 		$twitterSite = $this->twitterSite();
 		$indexable = $this->isIndexable();
 
@@ -135,19 +136,19 @@ class Meta
 			['title', $this->title()],
 			['description', $description],
 			['date', date('Y-m-d', $this->page->modified())],
-			['og:title', $this->ogTitle()],
+			['og:title', $ogTitle],
 			['og:description', $ogDescription],
 			['og:site_name', $this->get('ogSiteName') ?: $this->page->site()->title()->value()],
 			['og:image', $p['og:image'] ?? $image['url'] ?? null],
 			['og:image:width', $p['og:image:width'] ?? $image['width'] ?? null],
 			['og:image:height', $p['og:image:height'] ?? $image['height'] ?? null],
 			['og:image:alt', isset($p['og:image']) ? null : ($image['alt'] ?? null)],
-			['og:type', $this->get('ogType') ?: 'website'],
+			['og:type', $p['og:type'] ?? ($this->get('ogType') ?: 'website')],
 			['robots', $this->robots()],
 			['canonical', $indexable ? $this->canonicalUrl() : null],
 			['og:url', $indexable ? $this->canonicalUrl() : null],
 			['twitter:card', $this->get('twitterCardType') ?: 'summary'],
-			['twitter:title', $this->ogTitle()],
+			['twitter:title', $ogTitle],
 			['twitter:description', $ogDescription],
 			['twitter:image', $p['og:image'] ?? $image['url'] ?? null],
 			['twitter:site', $twitterSite],
