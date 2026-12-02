@@ -186,7 +186,7 @@ class Meta
 			'copyrightYear' => date('Y'),
 			'description' => $this->description(),
 			'name' => $this->title(),
-			'headline' => $this->rawTitle(),
+			'headline' => $this->page->title()->value(),
 		];
 	}
 }
