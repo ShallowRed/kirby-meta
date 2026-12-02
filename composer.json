@@ -1,0 +1,20 @@
+{
+	"name": "shallowred/kirby-meta",
+	"description": "Meta tags, JSON-LD, sitemap and robots.txt for Kirby 5, compatible with the content and snippets of tobimori/kirby-seo 1",
+	"license": "MIT",
+	"type": "kirby-plugin",
+	"authors": [
+		{
+			"name": "Lucas Poulain (ShallowRed)"
+		}
+	],
+	"require": {
+		"php": ">=8.3",
+		"getkirby/composer-installer": "^1.2"
+	},
+	"config": {
+		"allow-plugins": {
+			"getkirby/composer-installer": true
+		}
+	}
+}

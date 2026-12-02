@@ -1,0 +1,29 @@
+label: Référencement
+icon: search
+
+fields:
+  metaTemplate:
+    label: Modèle de titre
+    type: text
+    help: Le mot title entre doubles accolades est remplacé par le titre de la page.
+  metaDescription:
+    label: Description par défaut
+    type: textarea
+    buttons: false
+    maxlength: 160
+  ogTemplate:
+    label: Modèle de titre pour les réseaux sociaux
+    type: text
+  ogImage:
+    label: Image de partage par défaut
+    type: files
+    multiple: false
+    query: site.images
+    help: Recadrée en 1200 × 630.
+  twitterCardType:
+    label: Format de carte Twitter
+    type: select
+    default: summary
+    options:
+      summary: Résumé
+      summary_large_image: Grande image

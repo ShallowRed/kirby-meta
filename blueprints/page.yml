@@ -1,0 +1,26 @@
+label: Référencement
+icon: search
+
+fields:
+  metaTitle:
+    label: Titre pour les moteurs de recherche
+    type: text
+    placeholder: "{{ page.title }}"
+    help: Vide, le titre de la page est utilisé.
+  metaDescription:
+    label: Description
+    type: textarea
+    buttons: false
+    maxlength: 160
+    help: Vide, la description du site est utilisée.
+  ogDescription:
+    label: Description pour les réseaux sociaux
+    type: textarea
+    buttons: false
+    help: Vide, la description ci-dessus est utilisée.
+  ogImage:
+    label: Image de partage
+    type: files
+    multiple: false
+    query: page.images
+    help: Recadrée en 1200 × 630. Vide, l'image du site est utilisée.
