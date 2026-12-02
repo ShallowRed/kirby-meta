@@ -5,7 +5,8 @@ fields:
   metaTemplate:
     label: Modèle de titre
     type: text
-    help: Le mot title entre doubles accolades est remplacé par le titre de la page.
+    placeholder: "Titre de la page | {{ site.title }}"
+    help: "Écrire &#123;&#123; title &#125;&#125; à l’endroit où doit apparaître le titre de chaque page."
   metaDescription:
     label: Description par défaut
     type: textarea
@@ -14,6 +15,7 @@ fields:
   ogTemplate:
     label: Modèle de titre pour les réseaux sociaux
     type: text
+    placeholder: "Titre de la page | {{ site.title }}"
   ogImage:
     label: Image de partage par défaut
     type: files
