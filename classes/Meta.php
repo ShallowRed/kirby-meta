@@ -109,14 +109,35 @@ class Meta
 		return preg_match('/^(https?:\/\/)?(www\.)?(twitter|x)\.com\/(#!\/)?@?(?<name>[^\/\?]*)$/', $url, $m) ? $m['name'] : '';
 	}
 
+	/**
+	 * A robots rule: page field, then site field, then the page status.
+	 */
+	protected function robotsRule(string $type): bool
+	{
+		$key = 'robots' . ucfirst($type);
+		foreach ([$this->page->content(), $this->page->site()->content()] as $content) {
+			$field = $content->get($key);
+			if ($field->isNotEmpty() && $field->value() !== 'default') {
+				return $field->toBool();
+			}
+		}
+		return !option('debug') && ($this->page->isListed() || $this->page->isHomePage());
+	}
+
 	public function isIndexable(): bool
 	{
-		return !option('debug') && ($this->page->isListed() || $this->page->isHomePage());
+		return $this->robotsRule('index');
 	}
 
 	public function robots(): string
 	{
-		return $this->isIndexable() ? 'all' : 'noindex,nofollow,noarchive,noimageindex,nosnippet';
+		$rules = [];
+		foreach (['index', 'follow', 'archive', 'imageindex', 'snippet'] as $type) {
+			if (!$this->robotsRule($type)) {
+				$rules[] = 'no' . $type;
+			}
+		}
+		return $rules === [] ? 'all' : implode(',', $rules);
 	}
 
 	/**
@@ -140,8 +161,8 @@ class Meta
 			['og:description', $ogDescription],
 			['og:site_name', $this->get('ogSiteName') ?: $this->page->site()->title()->value()],
 			['og:image', $p['og:image'] ?? $image['url'] ?? null],
-			['og:image:width', $p['og:image:width'] ?? $image['width'] ?? null],
-			['og:image:height', $p['og:image:height'] ?? $image['height'] ?? null],
+			['og:image:width', isset($p['og:image']) ? ($p['og:image:width'] ?? null) : ($image['width'] ?? null)],
+			['og:image:height', isset($p['og:image']) ? ($p['og:image:height'] ?? null) : ($image['height'] ?? null)],
 			['og:image:alt', isset($p['og:image']) ? null : ($image['alt'] ?? null)],
 			['og:type', $p['og:type'] ?? ($this->get('ogType') ?: 'website')],
 			['robots', $this->robots()],
